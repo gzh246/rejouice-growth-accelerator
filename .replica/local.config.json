@@ -1,0 +1,14 @@
+{
+  "baseUrl": "http://127.0.0.1:4175",
+  "chromePath": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "outputDir": "local",
+  "metricsFile": "metrics/local-layout.json",
+  "measureSelectors": ["[data-section]", ".footer-wrapper"],
+  "routes": [{ "name": "home", "path": "/" }],
+  "viewports": [
+    { "name": "desktop", "width": 1440, "height": 900 },
+    { "name": "mobile", "width": 390, "height": 844, "isMobile": true, "hasTouch": true },
+    { "name": "desktop-reduced", "width": 1440, "height": 900, "reducedMotion": "reduce" }
+  ],
+  "sectionSelector": "[data-section]"
+}

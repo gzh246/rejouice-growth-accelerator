@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.replica/reference/
+.replica/local/
+.replica/assets/
+.replica/metrics/
+.replica/diffs/
+.replica/diff/
+.replica/reports/
+.replica/.replica/
+.replica/*.log

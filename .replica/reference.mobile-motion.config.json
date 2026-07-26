@@ -1,0 +1,23 @@
+{
+  "baseUrl": "https://www.rejouice.com",
+  "chromePath": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "headless": true,
+  "outputDir": "reference",
+  "waitMs": 1800,
+  "sectionSelector": ".page-home > .dark > *",
+  "routes": [{
+    "name": "home",
+    "path": "/",
+    "states": [
+      { "name": "menu-open", "actions": [{ "type": "click", "selector": ".cta-menu", "waitMs": 550 }] },
+      { "name": "hero-reel", "actions": [{ "type": "scroll", "y": 430, "waitMs": 1400 }] },
+      { "name": "narrative", "actions": [{ "type": "scroll", "y": 1640, "waitMs": 1400 }] },
+      { "name": "highlights", "actions": [{ "type": "scroll", "y": 2260, "waitMs": 1400 }] },
+      { "name": "glance", "actions": [{ "type": "scroll", "y": 2920, "waitMs": 1400 }] },
+      { "name": "portfolio", "actions": [{ "type": "scroll", "y": 3970, "waitMs": 1400 }] },
+      { "name": "contact", "actions": [{ "type": "scroll", "y": 4190, "waitMs": 1400 }] },
+      { "name": "footer", "actions": [{ "type": "scroll", "y": 4550, "waitMs": 1400 }] }
+    ]
+  }],
+  "viewports": [{ "name": "mobile-motion", "width": 390, "height": 844, "isMobile": true, "hasTouch": true, "colorScheme": "light" }]
+}

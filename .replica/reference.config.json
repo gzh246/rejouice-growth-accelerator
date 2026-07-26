@@ -1,0 +1,29 @@
+{
+  "baseUrl": "https://www.rejouice.com",
+  "chromePath": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "headless": true,
+  "outputDir": "reference",
+  "assetOutputDir": "assets",
+  "metricsFile": "metrics/reference-layout.json",
+  "waitMs": 1800,
+  "sectionWaitMs": 700,
+  "lazyWaitMs": 450,
+  "assetWaitMs": 1600,
+  "timeoutMs": 90000,
+  "sectionSelector": ".page-home > .dark > *",
+  "measureSelectors": [
+    ".page-home > .dark > *",
+    ".page-home > .footer-wrapper",
+    "header"
+  ],
+  "typographySelector": "h1,h2,h3,p,a,button",
+  "typographyLimit": 180,
+  "routes": [
+    { "name": "home", "path": "/", "states": [] }
+  ],
+  "viewports": [
+    { "name": "desktop", "width": 1440, "height": 900, "colorScheme": "light" },
+    { "name": "mobile", "width": 390, "height": 844, "isMobile": true, "hasTouch": true, "colorScheme": "light" },
+    { "name": "desktop-reduced", "width": 1440, "height": 900, "colorScheme": "light", "reducedMotion": "reduce" }
+  ]
+}

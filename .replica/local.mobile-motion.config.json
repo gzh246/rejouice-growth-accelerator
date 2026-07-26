@@ -1,0 +1,17 @@
+{
+  "baseUrl": "http://127.0.0.1:4175",
+  "chromePath": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "outputDir": "local",
+  "routes": [{ "name": "home", "path": "/", "states": [
+    { "name": "menu-open", "actions": [{"type":"click","selector":".menu-button","waitMs":300}] },
+    { "name": "hero-reel", "actions": [{"type":"scroll","y":430,"waitMs":800}] },
+    { "name": "narrative", "actions": [{"type":"scroll","y":1640,"waitMs":800}] },
+    { "name": "highlights", "actions": [{"type":"scroll","y":2260,"waitMs":800}] },
+    { "name": "glance", "actions": [{"type":"scroll","y":2920,"waitMs":800}] },
+    { "name": "portfolio", "actions": [{"type":"scroll","y":3970,"waitMs":800}] },
+    { "name": "contact", "actions": [{"type":"scroll","y":4190,"waitMs":800}] },
+    { "name": "footer", "actions": [{"type":"scroll","y":4550,"waitMs":800}] }
+  ]}],
+  "viewports": [{ "name": "mobile-motion", "width": 390, "height": 844, "isMobile": true, "hasTouch": true }],
+  "sectionSelector": "[data-section]"
+}
