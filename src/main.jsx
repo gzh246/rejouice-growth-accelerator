@@ -1,9 +1,12 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { ArrowUpRight, ArrowDown, Pause, Play } from 'lucide-react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import Lenis from 'lenis'
+import { ArrowLink, FloatingCursor, HoverVideoTile, KineticContactLink, Preloader, ShowreelModal } from './interactive'
 import './styles.css'
+import './interactions.css'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -16,7 +19,7 @@ function Header({ onMenu }) {
       <nav className="desktop-nav" aria-label="Main">
         <a href="#top">Home</a><a href="#work">Work</a><a href="#about">About</a><a href="#services">Services</a><a href="#contact">Contact</a>
       </nav>
-      <a className="talk desktop-only" href="mailto:hello@rejouice.com">Let's talk <ArrowUpRight /></a>
+      <ArrowLink className="talk desktop-only" href="mailto:hello@rejouice.com">Let's talk</ArrowLink>
       <button className="menu-button mobile-only" onClick={onMenu}>Menu</button>
     </header>
   )
@@ -33,14 +36,14 @@ function Menu({ open, close }) {
   return (
     <div className="menu-panel" role="dialog" aria-modal="true" aria-label="Site menu">
       <div className="menu-top"><span>The Growth Accelerator</span><button onClick={close} aria-label="Close menu">Close</button></div>
-      <a className="menu-talk" href="mailto:hello@rejouice.com">Let's talk <ArrowUpRight /></a>
+      <ArrowLink className="menu-talk" href="mailto:hello@rejouice.com">Let's talk</ArrowLink>
       <nav>{['Home','Work','About','Services','Contact'].map((item) => <a key={item} onClick={close} href={`#${item === 'Home' ? 'top' : item.toLowerCase()}`}>{item}</a>)}</nav>
       <div className="menu-meta"><a href="https://instagram.com">Instagram <ArrowUpRight /></a><a href="https://linkedin.com">LinkedIn <ArrowUpRight /></a></div>
     </div>
   )
 }
 
-function Hero() {
+function Hero({ onOpenReel, onCursor }) {
   return (
     <section className="hero-reel" id="top" data-section="hero">
       <div className="hero-stage">
@@ -54,27 +57,20 @@ function Hero() {
             <source src={`${A}videos/hero-desktop.mp4`} type="video/mp4" />
           </video>
         </div>
-        <button className="showreel-label">Showreel</button>
+        <button className="showreel-label" onClick={onOpenReel} onPointerEnter={() => onCursor('play')} onPointerLeave={() => onCursor('hidden')}>Showreel</button>
       </div>
     </section>
   )
 }
 
-const VideoTile = ({ src, label, className = '' }) => (
-  <article className={`work-tile ${className}`}>
-    <video className="autoplay-media" src={`${A}videos/${src}`} muted playsInline loop autoPlay preload="metadata" />
-    <span>{label}</span>
-  </article>
-)
-
 function Highlights() {
   return (
     <section className="featured-works" id="work" data-section="highlights">
-      <div className="section-kicker"><span>Highlights</span><a href="#about">See the work <ArrowUpRight /></a></div>
+      <div className="section-kicker"><span>Highlights</span><ArrowLink href="#about">See the work</ArrowLink></div>
       <div className="work-grid">
-        <VideoTile className="work-main" src="highlight-rivian.mp4" label="RIVIAN" />
-        <VideoTile src="highlight-oura.mp4" label="ŌURA" />
-        <VideoTile src="highlight-moxion.mp4" label="MOXION" />
+        <HoverVideoTile className="work-main" src="highlight-rivian.mp4" label="RIVIAN" title="Case study Rivian" />
+        <HoverVideoTile src="highlight-oura.mp4" label="ŌURA" title="Case study Oura Ring" />
+        <HoverVideoTile src="highlight-moxion.mp4" label="MOXION" title="Case study Moxion Power" />
       </div>
     </section>
   )
@@ -146,12 +142,36 @@ function Footer() {
 
 function App() {
   const root = useRef(null)
+  const lenisRef = useRef(null)
   const [menuOpen, setMenuOpen] = useState(false)
   const [paused, setPaused] = useState(false)
+  const [reelOpen, setReelOpen] = useState(false)
+  const [cursorMode, setCursorMode] = useState('hidden')
   const reduced = useRef(window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const closeReel = useCallback(() => { setReelOpen(false); setCursorMode('hidden') }, [])
 
   useEffect(() => {
-    const media = root.current.querySelectorAll('video')
+    if (reduced.current || window.matchMedia('(pointer: coarse)').matches) return undefined
+    const lenis = new Lenis({ autoRaf: false, duration: 1.08, smoothWheel: true, wheelMultiplier: 0.9 })
+    const raf = (time) => lenis.raf(time * 1000)
+    lenisRef.current = lenis
+    lenis.on('scroll', ScrollTrigger.update)
+    gsap.ticker.add(raf)
+    return () => {
+      gsap.ticker.remove(raf)
+      lenis.destroy()
+      lenisRef.current = null
+    }
+  }, [])
+
+  useEffect(() => {
+    if (!lenisRef.current) return
+    if (menuOpen || reelOpen) lenisRef.current.stop()
+    else lenisRef.current.start()
+  }, [menuOpen, reelOpen])
+
+  useEffect(() => {
+    const media = root.current.querySelectorAll('.autoplay-media')
     media.forEach(video => { if (paused || reduced.current) video.pause(); else video.play().catch(() => {}) })
   }, [paused])
 
@@ -191,17 +211,20 @@ function App() {
 
   return (
     <div ref={root} className="page-home">
+      <Preloader />
+      <FloatingCursor mode={cursorMode} />
+      <ShowreelModal open={reelOpen} onClose={closeReel} onCursor={setCursorMode} />
       <button className="media-toggle" onClick={() => setPaused(value => !value)} aria-label={paused ? 'Play all videos' : 'Pause all videos'}>{paused ? <Play/> : <Pause/>}</button>
       <Menu open={menuOpen} close={() => setMenuOpen(false)} />
       <div className="dark">
-        <div className="hero-shell"><Hero/><div className="header-hook"><Header onMenu={() => setMenuOpen(true)} /></div></div>
+        <div className="hero-shell"><Hero onOpenReel={() => { setReelOpen(true); setCursorMode('close') }} onCursor={setCursorMode}/><div className="header-hook"><Header onMenu={() => setMenuOpen(true)} /></div></div>
         <section className="tagline" data-section="tagline"><p className="tagline-copy">We turn founders’ visions into remarkable brands by combining strategy, design, and performance marketing, all under one roof. <u>Explore our services.</u></p></section>
-        <section className="key-value" data-section="key-value"><p>Tomorrow’s brands, today.</p><div><p>Since 2013, we have been recognized globally for helping founders build market-defining brands.</p><p>We partner with five clients a year to give each one the focus and care they deserve.</p><a href="#about">Learn more <ArrowUpRight /></a></div></section>
+        <section className="key-value" data-section="key-value"><p>Tomorrow’s brands, today.</p><div><p>Since 2013, we have been recognized globally for helping founders build market-defining brands.</p><p>We partner with five clients a year to give each one the focus and care they deserve.</p><ArrowLink href="#about">Learn more</ArrowLink></div></section>
         <Highlights />
         <LogoStrip />
         <Glance />
         <Portfolio />
-        <section className="contact__wrapper" id="contact" data-section="contact"><a href="mailto:hello@rejouice.com">Get to know us</a></section>
+        <section className="contact__wrapper" id="contact" data-section="contact"><KineticContactLink /></section>
       </div>
       <Footer />
     </div>

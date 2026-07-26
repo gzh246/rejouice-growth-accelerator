@@ -4,13 +4,17 @@
   "outputDir": "local",
   "routes": [{ "name": "home", "path": "/", "states": [
     { "name": "hero-reel", "actions": [{"type":"scroll","y":900,"waitMs":800}] },
+    { "name": "showreel-hover", "actions": [{"type":"scroll","y":900,"waitMs":700},{"type":"hover","selector":".showreel-label","waitMs":400}] },
+    { "name": "showreel-open", "actions": [{"type":"scroll","y":900,"waitMs":700},{"type":"click","selector":".showreel-label","waitMs":900}] },
     { "name": "narrative", "actions": [{"type":"scroll","y":1760,"waitMs":800}] },
     { "name": "highlights-start", "actions": [{"type":"scroll","y":2700,"waitMs":800}] },
+    { "name": "highlight-hover", "actions": [{"type":"scroll","y":2700,"waitMs":700},{"type":"hover","selector":".work-tile","waitMs":600}] },
     { "name": "highlights-end", "actions": [{"type":"scroll","y":3800,"waitMs":800}] },
     { "name": "glance", "actions": [{"type":"scroll","y":5100,"waitMs":800}] },
     { "name": "approach", "actions": [{"type":"scroll","y":5850,"waitMs":800}] },
     { "name": "portfolio", "actions": [{"type":"scroll","y":6420,"waitMs":800}] },
     { "name": "contact", "actions": [{"type":"scroll","y":7200,"waitMs":800}] },
+    { "name": "contact-hover", "actions": [{"type":"scroll","y":7200,"waitMs":700},{"type":"hover","selector":".kinetic-link","waitMs":700}] },
     { "name": "footer", "actions": [{"type":"scroll","y":7900,"waitMs":800}] }
   ]}],
   "viewports": [{ "name": "desktop-motion", "width": 1440, "height": 900 }],

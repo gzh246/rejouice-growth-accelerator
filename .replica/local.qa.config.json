@@ -1,0 +1,23 @@
+{
+  "baseUrl": "http://127.0.0.1:4175",
+  "chromePath": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "qaReport": "reports/local-production.json",
+  "waitMs": 2200,
+  "gateText": ["Sign in", "Log in", "404", "Application error"],
+  "routes": [{
+    "name": "home",
+    "path": "/",
+    "assertions": [
+      {"selector":".preloader","visible":false},
+      {"selector":".hero-stage","visible":true},
+      {"selector":".work-tile","count":3},
+      {"selector":".showreel-modal","visible":false},
+      {"selector":".media-toggle","visible":true}
+    ]
+  }],
+  "viewports": [
+    {"name":"desktop","width":1440,"height":900},
+    {"name":"mobile","width":390,"height":844,"isMobile":true,"hasTouch":true},
+    {"name":"desktop-reduced","width":1440,"height":900,"reducedMotion":"reduce"}
+  ]
+}

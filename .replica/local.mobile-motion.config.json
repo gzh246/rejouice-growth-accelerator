@@ -5,6 +5,7 @@
   "routes": [{ "name": "home", "path": "/", "states": [
     { "name": "menu-open", "actions": [{"type":"click","selector":".menu-button","waitMs":300}] },
     { "name": "hero-reel", "actions": [{"type":"scroll","y":430,"waitMs":800}] },
+    { "name": "showreel-open", "actions": [{"type":"scroll","y":430,"waitMs":700},{"type":"click","selector":".showreel-label","waitMs":900}] },
     { "name": "narrative", "actions": [{"type":"scroll","y":1640,"waitMs":800}] },
     { "name": "highlights", "actions": [{"type":"scroll","y":2260,"waitMs":800}] },
     { "name": "glance", "actions": [{"type":"scroll","y":2920,"waitMs":800}] },

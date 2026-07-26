@@ -9,6 +9,7 @@ const videos = [
   'hero-desktop.mp4', 'hero-mobile.mp4', 'highlight-rivian.mp4',
   'highlight-oura.mp4', 'highlight-moxion.mp4', 'glance-rivian.mp4',
   'portfolio-loop.mp4',
+  'reel-full.mp4',
 ]
 
 describe('scroll-story contract', () => {
@@ -24,6 +25,7 @@ describe('scroll-story contract', () => {
     expect(source).toContain('Pause all videos')
     expect(source).toContain("event.key === 'Escape'")
     expect(styles).toContain('@media (prefers-reduced-motion:reduce)')
+    expect(readFileSync(resolve(root, 'src/interactive.jsx'), 'utf8')).toContain('Close Reel')
   })
 
   it('keeps desktop and mobile section geometry encoded', () => {

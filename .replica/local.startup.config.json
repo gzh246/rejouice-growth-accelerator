@@ -1,0 +1,15 @@
+{
+  "baseUrl": "http://127.0.0.1:4175",
+  "chromePath": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "outputDir": "local-interactions",
+  "waitMs": 0,
+  "sectionWaitMs": 0,
+  "sectionSelector": ".does-not-exist",
+  "routes": [{ "name": "home", "path": "/", "states": [
+    { "name": "startup-0300", "actions": [{"type":"wait","waitMs":300}] },
+    { "name": "startup-0800", "actions": [{"type":"wait","waitMs":800}] },
+    { "name": "startup-1300", "actions": [{"type":"wait","waitMs":1300}] },
+    { "name": "startup-2000", "actions": [{"type":"wait","waitMs":2000}] }
+  ]}],
+  "viewports": [{ "name": "desktop-startup", "width": 1440, "height": 900 }]
+}
