@@ -10,8 +10,8 @@ Validated on 2026-07-26 against the live REJOUICE homepage.
 - Mobile 390×844: 5216px document height, matching the measured reference; no horizontal overflow.
 - Section start/height deltas: desktop 0–0.1px; mobile 0–1.3px across the eight main sections.
 - Mobile Menu: opens as a modal, locks body scroll, closes with Escape, and restores scrolling.
-- Video control: all five instantiated video elements pause and resume together.
-- Reduced motion: media is readable without scrubbed animation and all five video elements remain paused.
+- Video control: all six instantiated video elements pause and resume together.
+- Reduced motion: media is readable without scrubbed animation and all six video elements remain paused.
 - Runtime media: no external image sources; fonts, logos, images, and video are served locally.
 - Browser console: clean after adding the local favicon.
 

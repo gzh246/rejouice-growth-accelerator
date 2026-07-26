@@ -99,6 +99,7 @@ function Glance() {
     <div className="glance-card black" key="brands"><p><b>60 brands</b><br/>successfully launched since 2013.</p><strong>MOXION</strong></div>,
     <div className="glance-card image" key="industries"><img src={`${A}images/portfolio.avif`} alt="Industrial design object"/><p>Consumer Goods<br/>Transportation<br/>Hospitality</p></div>,
     <div className="glance-card pale" key="awards"><p>70+ industry-<br/>recognized<br/>awards.</p><strong>awwwards.</strong></div>,
+    <div className="glance-card image" key="outcomes"><video className="autoplay-media" src={`${A}videos/glance-rivian.mp4`} muted playsInline loop autoPlay preload="metadata"/><p>Driving 150%<br/>LTV:CAC in average</p></div>,
     <div className="glance-card image" key="expertise"><img src={`${A}images/pergola.avif`} alt="Modern architectural terrace"/><p>E-commerce<br/>10+ years of expertise</p></div>,
     <div className="glance-card black" key="model"><p>2 Engagement Models<br/>Classic / Venture</p><strong>2×</strong></div>,
   ]
