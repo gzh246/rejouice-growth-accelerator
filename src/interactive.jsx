@@ -67,6 +67,7 @@ export function FloatingCursor({ mode }) {
 
 export function ShowreelModal({ open, onClose, onCursor }) {
   const videoRef = useRef(null)
+  const dialogRef = useRef(null)
   const [playing, setPlaying] = useState(true)
   const [muted, setMuted] = useState(false)
   const [progress, setProgress] = useState(0)
@@ -78,12 +79,25 @@ export function ShowreelModal({ open, onClose, onCursor }) {
     video.currentTime = 0
     video.muted = muted
     video.play().then(() => setPlaying(true)).catch(() => { video.muted = true; setMuted(true); video.play().catch(() => {}) })
+    const focusTimer = window.setTimeout(() => dialogRef.current?.querySelector('button')?.focus({ preventScroll: true }), 80)
     const closeOnEscape = (event) => event.key === 'Escape' && onClose()
+    const trapFocus = (event) => {
+      if (event.key !== 'Tab') return
+      const controls = [...dialogRef.current.querySelectorAll('button')]
+      const first = controls[0]
+      const last = controls.at(-1)
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus() }
+      if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus() }
+    }
     window.addEventListener('keydown', closeOnEscape)
+    window.addEventListener('keydown', trapFocus)
     return () => {
       video.pause()
+      window.clearTimeout(focusTimer)
       document.body.classList.remove('reel-locked')
       window.removeEventListener('keydown', closeOnEscape)
+      window.removeEventListener('keydown', trapFocus)
+      document.querySelector('.showreel-label')?.focus({ preventScroll: true })
     }
   }, [open, onClose])
 
@@ -107,6 +121,7 @@ export function ShowreelModal({ open, onClose, onCursor }) {
 
   return (
     <div
+      ref={dialogRef}
       className={`showreel-modal ${open ? 'is-open' : ''}`}
       role="dialog"
       aria-modal="true"
@@ -134,30 +149,51 @@ export function ShowreelModal({ open, onClose, onCursor }) {
   )
 }
 
-export function HoverVideoTile({ src, previewSrc, label, title, className = '' }) {
+export function HoverMediaTile({ image, preview, label, title, href, className = '' }) {
   const previewRef = useRef(null)
+  const videoRef = useRef(null)
+  const frameRef = useRef(0)
+  const point = useRef({ x: 0, y: 0, tx: 0, ty: 0 })
+
+  useEffect(() => () => window.cancelAnimationFrame(frameRef.current), [])
+
+  const animate = () => {
+    const state = point.current
+    state.x += (state.tx - state.x) * 0.16
+    state.y += (state.ty - state.y) * 0.16
+    if (previewRef.current) previewRef.current.style.transform = `translate3d(${state.x}px, ${state.y}px, 0)`
+    if (Math.abs(state.tx - state.x) + Math.abs(state.ty - state.y) > 0.2) frameRef.current = window.requestAnimationFrame(animate)
+  }
 
   const movePreview = (event) => {
     if (window.matchMedia('(pointer: coarse)').matches) return
     const rect = event.currentTarget.getBoundingClientRect()
     const preview = previewRef.current
-    const x = event.clientX - rect.left - preview.offsetWidth / 2
-    const y = event.clientY - rect.top - preview.offsetHeight / 2
-    if (!preview._xTo) {
-      preview._xTo = gsap.quickTo(preview, 'x', { duration: 0.52, ease: 'power3.out' })
-      preview._yTo = gsap.quickTo(preview, 'y', { duration: 0.52, ease: 'power3.out' })
-    }
-    preview._xTo(x)
-    preview._yTo(y)
+    point.current.tx = event.clientX - rect.left - preview.offsetWidth / 2
+    point.current.ty = event.clientY - rect.top - preview.offsetHeight / 2
+    window.cancelAnimationFrame(frameRef.current)
+    frameRef.current = window.requestAnimationFrame(animate)
   }
 
+  const enter = (event) => {
+    const rect = event.currentTarget.getBoundingClientRect()
+    const previewBox = previewRef.current.getBoundingClientRect()
+    const x = event.clientX - rect.left - previewBox.width / 2
+    const y = event.clientY - rect.top - previewBox.height / 2
+    point.current = { x, y, tx: x, ty: y }
+    previewRef.current.style.transform = `translate3d(${x}px, ${y}px, 0)`
+    videoRef.current?.play().catch(() => {})
+  }
+
+  const leave = () => videoRef.current?.pause()
+
   return (
-    <a className={`work-tile ${className}`} href="#work" aria-label={title} onClick={(event) => event.preventDefault()} onPointerMove={movePreview}>
-      <video className="autoplay-media tile-background" src={`${A}videos/${src}`} muted playsInline loop autoPlay preload="metadata" />
+    <a className={`work-tile ${className}`} href={href} aria-label={title} onPointerEnter={enter} onPointerLeave={leave} onPointerMove={movePreview}>
+      <img className="tile-background" src={`${A}images/${image}`} alt="" />
       <span className="work-logo">{label}</span>
       <div ref={previewRef} className="hover-preview" aria-hidden="true">
         <span className="hover-title">{title}</span>
-        <video className="autoplay-media" src={`${A}videos/${previewSrc || src}`} muted playsInline loop autoPlay preload="metadata" />
+        <video ref={videoRef} src={`${A}videos/${preview}`} muted playsInline loop preload="metadata" />
       </div>
     </a>
   )
@@ -167,7 +203,7 @@ const split = (text) => [...text].map((char, index) => <span key={`${char}-${ind
 
 export function KineticContactLink() {
   return (
-    <a className="kinetic-link" href="#about" aria-label="Get to know us — About Us">
+    <a className="kinetic-link" href="/about" aria-label="Get to know us — About Us">
       <span className="kinetic-line kinetic-primary">{split('Get to know us')}</span>
       <span className="kinetic-line kinetic-secondary">{split('About Us')}</span>
     </a>
