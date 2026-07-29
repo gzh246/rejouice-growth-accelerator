@@ -26,7 +26,7 @@ function truthfulRouteStatus() {
     configurePreviewServer(server) {
       server.middlewares.use(async (request, response, next) => {
         if (!isUnknownPage(request.url)) return next()
-        const html = await readFile(resolve('dist/index.html'), 'utf8')
+        const html = await readFile(resolve('dist/client/index.html'), 'utf8')
         response.statusCode = 404
         response.setHeader('Content-Type', 'text/html; charset=utf-8')
         response.end(html)
@@ -36,6 +36,7 @@ function truthfulRouteStatus() {
 }
 
 export default defineConfig({
+  base: process.env.VITE_PUBLIC_BASE || '/',
   plugins: [truthfulRouteStatus(), react()],
   build: { outDir: 'dist/client' },
 })

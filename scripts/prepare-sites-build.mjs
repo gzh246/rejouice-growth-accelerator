@@ -41,6 +41,26 @@ export default worker
 await writeFile(resolve(serverDir, 'index.js'), worker, 'utf8')
 await copyFile(resolve(root, '.openai/hosting.json'), resolve(metadataDir, 'hosting.json'))
 
+const staticRoutes = [
+  'work',
+  'about',
+  'services',
+  'contact',
+  'legal',
+  'work/rivian',
+  'work/oura-ring',
+  'work/moxion-power',
+]
+const clientIndex = resolve(root, 'dist/client/index.html')
+
+await Promise.all(staticRoutes.map(async (route) => {
+  const routeDir = resolve(root, 'dist/client', route)
+  await mkdir(routeDir, { recursive: true })
+  await copyFile(clientIndex, resolve(routeDir, 'index.html'))
+}))
+await copyFile(clientIndex, resolve(root, 'dist/client/404.html'))
+await writeFile(resolve(root, 'dist/client/.nojekyll'), '', 'utf8')
+
 const hosting = JSON.parse(await readFile(resolve(root, '.openai/hosting.json'), 'utf8'))
 if (hosting.d1 !== null || hosting.r2 !== null) {
   throw new Error('This static site does not use D1 or R2 bindings.')

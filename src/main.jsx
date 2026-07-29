@@ -10,19 +10,21 @@ import './interactions.css'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const A = '/assets/'
+const BASE_PATH = import.meta.env.BASE_URL.replace(/\/$/, '')
+const sitePath = (path) => `${BASE_PATH}${path}`
+const A = `${BASE_PATH}/assets/`
 const INSTAGRAM = 'https://www.instagram.com/rejouice.studio/'
 const LINKEDIN = 'https://www.linkedin.com/company/rejouice/'
-const NAV_ITEMS = [['Home', '/'], ['Work', '/work'], ['About', '/about'], ['Services', '/services'], ['Contact', '/contact']]
+const NAV_ITEMS = [['Home', sitePath('/')], ['Work', sitePath('/work')], ['About', sitePath('/about')], ['Services', sitePath('/services')], ['Contact', sitePath('/contact')]]
 
 function Header({ onMenu }) {
   return (
     <header className="site-header" aria-label="Primary navigation">
-      <a className="brand" href="/"><span className="brand-growth">The Growth Accelerator</span><span className="brand-logo">REJOUICE</span></a>
+      <a className="brand" href={sitePath('/')}><span className="brand-growth">The Growth Accelerator</span><span className="brand-logo">REJOUICE</span></a>
       <nav className="desktop-nav" aria-label="Main">
         {NAV_ITEMS.map(([label, href]) => <a key={href} href={href}>{label}</a>)}
       </nav>
-      <ArrowLink className="talk desktop-only" href="/contact">Let's talk</ArrowLink>
+      <ArrowLink className="talk desktop-only" href={sitePath('/contact')}>Let's talk</ArrowLink>
       <button className="menu-button mobile-only" onClick={onMenu} aria-haspopup="dialog">Menu</button>
     </header>
   )
@@ -46,7 +48,7 @@ function Menu({ open, close }) {
   return (
     <div className="menu-panel" role="dialog" aria-modal="true" aria-label="Site menu">
       <div className="menu-top"><span>The Growth Accelerator</span><button ref={closeRef} onClick={close} aria-label="Close menu">Close</button></div>
-      <ArrowLink className="menu-talk" href="/contact">Let's talk</ArrowLink>
+      <ArrowLink className="menu-talk" href={sitePath('/contact')}>Let's talk</ArrowLink>
       <nav aria-label="Mobile navigation">{NAV_ITEMS.map(([label, href]) => <a key={href} onClick={close} href={href}>{label}</a>)}</nav>
       <div className="menu-meta"><a href={INSTAGRAM} target="_blank" rel="noreferrer">Instagram <ArrowUpRight /></a><a href={LINKEDIN} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight /></a></div>
     </div>
@@ -77,11 +79,11 @@ function Hero({ onOpenReel, onCursor }) {
 function Highlights() {
   return (
     <section className="featured-works" id="work" data-section="highlights">
-      <div className="section-kicker"><h2>Highlights</h2><ArrowLink href="/work">See the work</ArrowLink></div>
+      <div className="section-kicker"><h2>Highlights</h2><ArrowLink href={sitePath('/work')}>See the work</ArrowLink></div>
       <div className="work-grid">
-        <HoverMediaTile className="work-main" image="rivian.avif" preview="highlight-rivian.mp4" label="RIVIAN" title="Case study Rivian" href="/work/rivian" />
-        <HoverMediaTile image="oura.avif" preview="highlight-oura.mp4" label="ŌURA" title="Case study Oura Ring" href="/work/oura-ring" />
-        <HoverMediaTile image="moxion.avif" preview="highlight-moxion.mp4" label="MOXION" title="Case study Moxion Power" href="/work/moxion-power" />
+        <HoverMediaTile className="work-main" image="rivian.avif" preview="highlight-rivian.mp4" label="RIVIAN" title="Case study Rivian" href={sitePath('/work/rivian')} />
+        <HoverMediaTile image="oura.avif" preview="highlight-oura.mp4" label="ŌURA" title="Case study Oura Ring" href={sitePath('/work/oura-ring')} />
+        <HoverMediaTile image="moxion.avif" preview="highlight-moxion.mp4" label="MOXION" title="Case study Moxion Power" href={sitePath('/work/moxion-power')} />
       </div>
     </section>
   )
@@ -130,10 +132,10 @@ function GlanceCards({ clone = false }) {
       <article className="glance-card industry-card" key={`industries${suffix}`}><img src={`${A}images/portfolio.avif`} alt="Oura product visualization"/><p>Technology<br/>Finance<br/>E-commerce<br/>BioTech<br/>Automotive<br/>Healthcare<br/>Real Estate<br/>Fashion<br/>Energy<br/>Retail<br/>Manufacturing<br/>Software<br/>Consumer Goods<br/>Transportation<br/>Hospitality<br/>Defense<br/>Logistics</p></article>
       <article className="glance-card pale awards-card" key={`awards${suffix}`}><p>70+ industry-recognized<br/>awards.</p><div className="award-marks">{awardMarks.map(file => <img key={file} src={`${A}logos/${file}`} alt="" />)}</div></article>
       <article className="glance-card image expertise-card" key={`expertise${suffix}`}><img src={`${A}images/pergola.avif`} alt="Modern architectural terrace"/><p>E-commerce<br/>10+ years of expertise</p></article>
-      <article className="glance-card black model-card" key={`model${suffix}`}><p>2 Engagement Models<br/>Classic / Venture</p><ArrowLink href="/services">Learn more</ArrowLink><strong>2</strong></article>
+      <article className="glance-card black model-card" key={`model${suffix}`}><p>2 Engagement Models<br/>Classic / Venture</p><ArrowLink href={sitePath('/services')}>Learn more</ArrowLink><strong>2</strong></article>
       <article className="glance-card ratio-card" key={`ratio${suffix}`}><p>Driving 150%<br/>LTV:CAC in average</p><strong>15%</strong></article>
       <article className="glance-card image preorder-card" key={`preorders${suffix}`}><video className="autoplay-media" src={`${A}videos/glance-rivian.mp4`} muted playsInline loop preload="metadata"/><p>Catalyzed ~71,000<br/>pre-orders<br/><small>after brand reveal<br/>(approximately $5.68 billion).</small></p></article>
-      <article className="glance-card pale business-card" key={`business${suffix}`}><img src={`${A}images/portfolio.avif`} alt="Oura product visualization"/><p>$5M+ in new business<br/><small>generated within 90 days of launch</small></p><ArrowLink href="/work">Case Study</ArrowLink></article>
+      <article className="glance-card pale business-card" key={`business${suffix}`}><img src={`${A}images/portfolio.avif`} alt="Oura product visualization"/><p>$5M+ in new business<br/><small>generated within 90 days of launch</small></p><ArrowLink href={sitePath('/work')}>Case Study</ArrowLink></article>
       <article className="glance-card office-card" key={`offices${suffix}`}><p>2 Offices</p><OfficeClocks/></article>
     </>
   )
@@ -186,7 +188,7 @@ function Footer() {
         <nav aria-label="Footer navigation">{NAV_ITEMS.map(([label, href]) => <a key={href} href={href}>{label}</a>)}</nav>
         <div><a href={INSTAGRAM} target="_blank" rel="noreferrer">↗ Instagram ↗</a><a href={LINKEDIN} target="_blank" rel="noreferrer">↗ LinkedIn ↗</a></div>
         <div><span>San Diego—USA</span><span>Paris—France</span></div>
-        <div><a href="/legal">Terms of use</a><span>©13—26</span></div>
+        <div><a href={sitePath('/legal')}>Terms of use</a><span>©13—26</span></div>
       </div>
       <form className="newsletter" onSubmit={(event) => event.preventDefault()}><label htmlFor="email">Sign up for our newsletter (No spam)</label><div><input id="email" type="email" placeholder="Email" required/><button aria-label="Submit email">→</button></div></form>
     </footer>
@@ -200,7 +202,7 @@ function AnimatedTagline() {
   const words = (items, prefix) => items.map((word, index) => (
     <React.Fragment key={`${prefix}-${word}-${index}`}><span className="tagline-word-shell"><span className="tagline-word">{word}</span></span>{' '}</React.Fragment>
   ))
-  return <h2 className="tagline-copy">{words(introWords, 'intro')}<a href="/services">{words(serviceWords, 'service')}</a></h2>
+  return <h2 className="tagline-copy">{words(introWords, 'intro')}<a href={sitePath('/services')}>{words(serviceWords, 'service')}</a></h2>
 }
 
 function HomePage() {
@@ -288,7 +290,7 @@ function HomePage() {
       <main className="dark">
         <div className="hero-shell"><Hero onOpenReel={() => { setReelOpen(true); setCursorMode('close') }} onCursor={setCursorMode}/><div className="header-hook"><Header onMenu={() => setMenuOpen(true)} /></div></div>
         <section className="tagline" data-section="tagline"><AnimatedTagline/></section>
-        <section className="key-value" data-section="key-value"><h2>Tomorrow’s brands, today.</h2><div><p>Since 2013, we have been recognized globally for helping founders build market-defining brands.</p><p>We partner with five clients a year to give each one the focus and care they deserve.</p><ArrowLink href="/services">Learn more</ArrowLink></div></section>
+        <section className="key-value" data-section="key-value"><h2>Tomorrow’s brands, today.</h2><div><p>Since 2013, we have been recognized globally for helping founders build market-defining brands.</p><p>We partner with five clients a year to give each one the focus and care they deserve.</p><ArrowLink href={sitePath('/services')}>Learn more</ArrowLink></div></section>
         <Highlights/><LogoStrip/><Glance/><Portfolio/>
         <section className="contact__wrapper" id="contact" data-section="contact"><KineticContactLink /></section>
       </main>
@@ -325,11 +327,16 @@ function RoutePage({ route }) {
 
 function NotFound() {
   useEffect(() => { document.title = 'Page not found | REJOUICE®' }, [])
-  return <div className="route-page not-found"><main><p className="route-eyebrow">404</p><h1>Page not found.</h1><a href="/">Return home ↗</a></main></div>
+  return <div className="route-page not-found"><main><p className="route-eyebrow">404</p><h1>Page not found.</h1><a href={sitePath('/')}>Return home ↗</a></main></div>
 }
 
 function RouterApp() {
-  const path = useMemo(() => window.location.pathname.replace(/\/+$/, '') || '/', [])
+  const path = useMemo(() => {
+    const pathname = BASE_PATH && window.location.pathname.startsWith(BASE_PATH)
+      ? window.location.pathname.slice(BASE_PATH.length)
+      : window.location.pathname
+    return pathname.replace(/\/+$/, '') || '/'
+  }, [])
   if (path === '/') return <HomePage/>
   if (routeContent[path]) return <RoutePage route={routeContent[path]}/>
   if (path.startsWith('/work/')) return <RoutePage route={routeContent['/work']}/>

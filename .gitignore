@@ -10,5 +10,7 @@ dist/
 .replica/.replica/
 .replica/*.log
 .replica/*-interactions/
+.replica/rejouice-sites-v1.tgz
+.replica/sites-source-*/
 public/assets/videos/reel-full.hosted.mp4
 public/assets/videos/reel-full.optimized.mp4

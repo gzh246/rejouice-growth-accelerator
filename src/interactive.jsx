@@ -2,7 +2,8 @@ import React, { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { Pause, Play, Volume2, VolumeX } from 'lucide-react'
 
-const A = '/assets/'
+const BASE_PATH = import.meta.env.BASE_URL.replace(/\/$/, '')
+const A = `${BASE_PATH}/assets/`
 
 export function Preloader() {
   const ref = useRef(null)
@@ -203,7 +204,7 @@ const split = (text) => [...text].map((char, index) => <span key={`${char}-${ind
 
 export function KineticContactLink() {
   return (
-    <a className="kinetic-link" href="/about" aria-label="Get to know us — About Us">
+    <a className="kinetic-link" href={`${BASE_PATH}/about`} aria-label="Get to know us — About Us">
       <span className="kinetic-line kinetic-primary">{split('Get to know us')}</span>
       <span className="kinetic-line kinetic-secondary">{split('About Us')}</span>
     </a>
