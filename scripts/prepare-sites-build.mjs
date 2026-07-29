@@ -1,4 +1,4 @@
-import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises'
+import { copyFile, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 
 const root = resolve(import.meta.dirname, '..')
@@ -7,6 +7,10 @@ const metadataDir = resolve(root, 'dist/.openai')
 
 await mkdir(serverDir, { recursive: true })
 await mkdir(metadataDir, { recursive: true })
+await Promise.all([
+  rm(resolve(root, 'dist/client/assets/videos/reel-full.hosted.mp4'), { force: true }),
+  rm(resolve(root, 'dist/client/assets/videos/reel-full.optimized.mp4'), { force: true }),
+])
 
 const worker = `const knownRoutes = new Set(['/', '/work', '/about', '/services', '/contact', '/legal'])
 

@@ -10,3 +10,5 @@ dist/
 .replica/.replica/
 .replica/*.log
 .replica/*-interactions/
+public/assets/videos/reel-full.hosted.mp4
+public/assets/videos/reel-full.optimized.mp4
