@@ -35,4 +35,7 @@ function truthfulRouteStatus() {
   }
 }
 
-export default defineConfig({ plugins: [truthfulRouteStatus(), react()] })
+export default defineConfig({
+  plugins: [truthfulRouteStatus(), react()],
+  build: { outDir: 'dist/client' },
+})
